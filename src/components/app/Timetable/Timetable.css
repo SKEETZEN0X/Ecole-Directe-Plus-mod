@@ -1,0 +1,247 @@
+#timetable {
+    height: 100%;
+}
+
+.timetable-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.timetable-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.timetable-nav-btn {
+    background: var(--color-primary-low-opacity, rgba(71,66,223,0.12));
+    color: var(--text-color, inherit);
+    border: none;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+.timetable-nav-btn:hover {
+    background: var(--color-primary-low-opacity, rgba(71,66,223,0.25));
+}
+
+.timetable-week-label {
+    font-size: 0.85rem;
+    opacity: 0.75;
+    min-width: 160px;
+    text-align: center;
+}
+
+.timetable-today-btn {
+    background: var(--color-primary, #4742df);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+.timetable-today-btn:hover { opacity: 0.85; }
+
+.timetable-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 200px;
+    opacity: 0.6;
+}
+
+.timetable-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--color-primary-low-opacity, rgba(71,66,223,0.2));
+    border-top-color: var(--color-primary, #4742df);
+    border-radius: 50%;
+    animation: timetable-spin 0.7s linear infinite;
+}
+@keyframes timetable-spin { to { transform: rotate(360deg); } }
+
+.timetable-error {
+    padding: 16px;
+    color: var(--error-color, #e05f4a);
+    text-align: center;
+}
+
+.timetable-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
+.timetable-scroll {
+    overflow-x: auto;
+    overflow-y: auto;
+    height: 100%;
+}
+
+.timetable-grid {
+    display: flex;
+    flex-direction: column;
+    min-width: calc(var(--cols) * 120px + 50px);
+}
+
+.timetable-day-headers {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--background-color, #fff);
+    border-bottom: 1px solid var(--border-color, rgba(0,0,0,0.08));
+}
+
+.timetable-time-gutter {
+    width: 50px;
+    flex-shrink: 0;
+}
+
+.timetable-day-header {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    gap: 2px;
+}
+
+.timetable-day-header.today {
+    color: var(--color-primary, #4742df);
+}
+
+.timetable-day-name {
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.timetable-day-date {
+    font-size: 0.75rem;
+    opacity: 0.65;
+}
+
+.timetable-body {
+    display: flex;
+    position: relative;
+    height: 700px;
+}
+
+.timetable-time-col {
+    width: 50px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.timetable-hour-label {
+    position: absolute;
+    top: var(--pos);
+    left: 0;
+    width: 100%;
+    font-size: 0.68rem;
+    opacity: 0.5;
+    text-align: right;
+    padding-right: 6px;
+    transform: translateY(-50%);
+    line-height: 1;
+}
+
+.timetable-day-col {
+    flex: 1;
+    position: relative;
+    border-left: 1px solid var(--border-color, rgba(0,0,0,0.06));
+}
+
+.timetable-day-col.today-col {
+    background: var(--color-primary-low-opacity, rgba(71,66,223,0.03));
+}
+
+.timetable-hour-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--border-color, rgba(0,0,0,0.07));
+    pointer-events: none;
+}
+
+.timetable-course {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    background: color-mix(in srgb, var(--color) 15%, transparent);
+    border-left: 3px solid var(--color);
+    border-radius: 5px;
+    padding: 4px 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: filter 0.15s, box-shadow 0.15s;
+    box-sizing: border-box;
+    font-size: 0.72rem;
+}
+
+.timetable-course:hover,
+.timetable-course.selected {
+    filter: brightness(0.92);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    z-index: 5;
+}
+
+.timetable-course.canceled {
+    opacity: 0.45;
+    text-decoration: line-through;
+}
+
+.course-subject {
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--color);
+}
+
+.course-time {
+    font-size: 0.65rem;
+    opacity: 0.7;
+    margin-top: 1px;
+}
+
+.course-room,
+.course-teacher {
+    font-size: 0.65rem;
+    opacity: 0.65;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.course-canceled-badge {
+    display: inline-block;
+    margin-top: 2px;
+    background: #e05f4a;
+    color: #fff;
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-decoration: none;
+}
